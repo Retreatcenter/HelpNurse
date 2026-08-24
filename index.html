@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f5b">
+<meta name="description" content="HelpNurse — Connect with verified nurses when and where you need them.">
+<title>HelpNurse | Nursing Care, When You Need It</title>
+
+<style>
+/* =========================================================
+   HELPNURSE — COMPLETE FRONT-END PROTOTYPE
+   ========================================================= */
+
+:root {
+    --green: #087f5b;
+    --green-dark: #056044;
+    --green-light: #e9f8f2;
+    --lime: #c9ef45;
+    --navy: #102a43;
+    --text: #243b53;
+    --muted: #6b7c93;
+    --white: #ffffff;
+    --bg: #f5f8f7;
+    --border: #e1e8e5;
+    --danger: #d64545;
+    --warning: #e99b16;
+    --shadow: 0 12px 35px rgba(16,42,67,.08);
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.navbar {
+    height: 74px;
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    background: var(--green);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    box-shadow: 0 7px 18px rgba(8,127,91,.25);
+}
+
+.logo::before {
+    content: "+";
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    background: var(--lime);
+    border-radius: 50%;
+    right: -3px;
+    top: -3px;
+    border: 3px solid white;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a {
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 18px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--green-dark);
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--green);
+}
+
+.btn-danger {
+    background: #fff0f0;
+    color: var(--danger);
+}
+
+.btn-warning {
+    background: #fff7e8;
+    color: #9b6500;
+}
+
+.btn-dark {
+    background: var(--navy);
+    color: white;
+}
+
+.mobile-menu {
+    display: none;
+    font-size: 25px;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    min-height: 625px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(201,239,69,.18), transparent 25%),
+        linear-gradient(135deg, #f3fbf7 0%, #ffffff 55%, #eef9f4 100%);
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 50px;
+    padding: 65px 7%;
+    overflow: hidden;
+}
+
+.hero-copy {
+    max-width: 650px;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 50px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 19px;
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a673;
+    box-shadow: 0 0 0 5px rgba(22,166,115,.13);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5.2vw, 70px);
+    line-height: 1.02;
+    color: var(--navy);
+    letter-spacing: -2.5px;
+    margin-bottom: 23px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 570px;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-note {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hero-note strong {
+    color: var(--green);
+}
+
+/* =========================================================
+   HERO VISUAL
+   ========================================================= */
+
+.hero-visual {
+    position: relative;
+    min-height: 480px;
+}
+
+.nurse-main {
+    width: 78%;
+    height: 430px;
+    margin-left: auto;
+    border-radius: 35px;
+    overflow: hidden;
+    position: relative;
+    background:
+        linear-gradient(180deg, rgba(8,127,91,.05), rgba(8,127,91,.25)),
+        #dcefe8;
+    box-shadow: 0 30px 70px rgba(16,42,67,.16);
+}
+
+.nurse-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.floating-card {
+    position: absolute;
+    background: white;
+    box-shadow: var(--shadow);
+    border-radius: 16px;
+    padding: 15px;
+}
+
+.available-card {
+    left: 0;
+    top: 72px;
+    width: 225px;
+}
+
+.earn-card {
+    right: -8px;
+    bottom: 55px;
+    width: 190px;
+}
+
+.mini-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #d8ebe5;
+}
+
+.mini-profile strong {
+    font-size: 13px;
+    display: block;
+}
+
+.mini-profile small {
+    color: var(--muted);
+}
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+    background: #1ca56f;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+}
+
+.amount {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+/* =========================================================
+   TRUST BAR
+   ========================================================= */
+
+.trust {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.trust-item {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trust-item span {
+    color: var(--green);
+    font-size: 19px;
+}
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+.section {
+    padding: 80px 7%;
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading .eyebrow {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* =========================================================
+   ACCOUNT TYPES
+   ========================================================= */
+
+.account-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.account-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px 20px;
+    transition: .2s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(8,127,91,.35);
+    box-shadow: var(--shadow);
+}
+
+.account-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: var(--green-light);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    margin-bottom: 17px;
+}
+
+.account-card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: var(--navy);
+}
+
+.account-card p {
+    color: var(--muted);
+    font-size: 12px;
+    min-height: 58px;
+}
+
+.account-arrow {
+    color: var(--green);
+    font-size: 20px;
+    margin-top: 13px;
+}
+
+/* =========================================================
+   HOW IT WORKS
+   ========================================================= */
+
+.how {
+    background: #102a43;
+    color: white;
+}
+
+.how .section-heading h2 {
+    color: white;
+}
+
+.how .section-heading p {
+    color: #b9c9d6;
+}
+
+.steps {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.step {
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 18px;
+    padding: 25px;
+    background: rgba(255,255,255,.035);
+}
+
+.step-number {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--lime);
+    color: var(--navy);
+    border-radius: 12px;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.step h3 {
+    margin-bottom: 8px;
+}
+
+.step p {
+    color: #aebdca;
+    font-size: 13px;
+}
+
+/* =========================================================
+   NURSE MARKETPLACE
+   ========================================================= */
+
+.marketplace {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.market-toolbar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    outline: none;
+}
+
+.nurse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.nurse-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(16,42,67,.03);
+}
+
+.nurse-photo {
+    height: 210px;
+    position: relative;
+    overflow: hidden;
+    background: #dceee8;
+}
+
+.nurse-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.available-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #ecfff7;
+    color: #087f5b;
+    border-radius: 50px;
+    padding: 6px 9px;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.verified {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: white;
+    color: var(--green);
+    border-radius: 50px;
+    padding: 6px 9px;
+    font-size: 10px;
+    font-weight: 900;
+    box-shadow: 0 3px 10px rgba(0,0,0,.12);
+}
+
+.nurse-info {
+    padding: 17px;
+}
+
+.nurse-info h3 {
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.nurse-role {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.nurse-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 10px 0;
+}
+
+.rating {
+    color: #d58a00;
+    font-weight: 800;
+}
+
+.nurse-info .btn {
+    width: 100%;
+    padding: 9px;
+    font-size: 12px;
+}
+
+/* =========================================================
+   MAP
+   ========================================================= */
+
+.map-wrap {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.map {
+    min-height: 430px;
+    position: relative;
+    background:
+        linear-gradient(28deg, transparent 48%, rgba(8,127,91,.1) 49%, transparent 51%),
+        linear-gradient(125deg, transparent 48%, rgba(8,127,91,.08) 49%, transparent 51%),
+        #eef5f2;
+    background-size: 130px 130px, 180px 180px, auto;
+}
+
+.map-title {
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 11px;
+    box-shadow: 0 5px 20px rgba(16,42,67,.09);
+    font-weight: 800;
+    font-size: 13px;
+    z-index: 2;
+}
+
+.map-pin {
+    position: absolute;
+    width: 37px;
+    height: 37px;
+    background: var(--green);
+    color: white;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 7px 18px rgba(8,127,91,.28);
+}
+
+.map-pin span {
+    transform: rotate(45deg);
+}
+
+.pin-1 { left: 28%; top: 35%; }
+.pin-2 { left: 53%; top: 47%; }
+.pin-3 { left: 69%; top: 27%; }
+.pin-4 { left: 45%; top: 70%; }
+.pin-5 { left: 77%; top: 67%; }
+
+.map-side {
+    padding: 23px;
+}
+
+.map-side h3 {
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.map-side > p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.nearby {
+    display: flex;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.nearby .avatar {
+    width: 40px;
+    height: 40px;
+}
+
+.nearby-info {
+    flex: 1;
+}
+
+.nearby-info strong {
+    font-size: 12px;
+}
+
+.nearby-info small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.distance {
+    font-size: 10px;
+    color: var(--green);
+    font-weight: 800;
+}
+
+/* =========================================================
+   BEEP
+   ========================================================= */
+
+.beep-section {
+    background: linear-gradient(135deg, #effbf6, #ffffff);
+}
+
+.beep-box {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    border: 1px solid #d8ebe4;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 35px;
+    align-items: center;
+}
+
+.beep-box h2 {
+    color: var(--navy);
+    font-size: 31px;
+    margin-bottom: 10px;
+}
+
+.beep-box p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.beep-demo {
+    border-radius: 20px;
+    background: #102a43;
+    padding: 25px;
+    color: white;
+    text-align: center;
+}
+
+.beep-circle {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    box-shadow: 0 0 0 12px rgba(8,127,91,.14);
+}
+
+.beep-demo small {
+    color: #aebdca;
+}
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(7,25,38,.65);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: min(760px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 22px;
+    padding: 28px;
+    position: relative;
+    box-shadow: 0 30px 90px rgba(0,0,0,.25);
+}
+
+.close {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    border: none;
+    background: #f0f3f2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.modal h2 {
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.modal-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* =========================================================
+   ACCOUNT MODAL
+   ========================================================= */
+
+.account-select-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.account-option {
+    border: 1.5px solid var(--border);
+    padding: 18px;
+    border-radius: 15px;
+    cursor: pointer;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.account-option:hover,
+.account-option.selected {
+    border-color: var(--green);
+    background: var(--green-light);
+}
+
+.account-option-icon {
+    font-size: 25px;
+}
+
+.account-option strong {
+    display: block;
+    color: var(--navy);
+}
+
+.account-option small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.form-group {
+    margin-bottom: 13px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--navy);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--green);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+.dashboard {
+    display: none;
+    min-height: 100vh;
+    background: #f4f7f6;
+}
+
+.dashboard.active {
+    display: block;
+}
+
+.dash-top {
+    background: white;
+    height: 70px;
+    border-bottom: 1px solid var(--border);
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.dash-body {
+    display: grid;
+    grid-template-columns: 225px 1fr;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    background: #102a43;
+    color: white;
+    padding: 25px 13px;
+}
+
+.side-logo {
+    padding: 0 12px 25px;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    color: #aebdca;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    cursor: pointer;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: rgba(255,255,255,.1);
+    color: white;
+}
+
+.dash-main {
+    padding: 30px;
+    overflow: auto;
+}
+
+.dash-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.dash-title h1 {
+    color: var(--navy);
+    font-size: 28px;
+}
+
+.dash-title p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 19px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.stat-value {
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 900;
+    margin: 5px 0;
+}
+
+.stat-change {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: 1.35fr .65fr;
+    gap: 18px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.panel-header h3 {
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.panel-header span {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.job {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.job-left {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+}
+
+.job-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--green-light);
+    display: grid;
+    place-items: center;
+    color: var(--green);
+}
+
+.job strong {
+    display: block;
+    font-size: 12px;
+    color: var(--navy);
+}
+
+.job small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.job-pay {
+    text-align: right;
+}
+
+.job-pay strong {
+    color: var(--green);
+    font-size: 13px;
+}
+
+.job-pay small {
+    display: block;
+}
+
+.accept-btn {
+    margin-top: 5px;
+    padding: 7px 11px;
+    font-size: 10px;
+}
+
+/* =========================================================
+   VERIFICATION QUEUE
+   ========================================================= */
+
+.verification-row {
+    display: grid;
+    grid-template-columns: 1fr 120px 130px;
+    gap: 15px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+}
+
+.verification-row:last-child {
+    border-bottom: none;
+}
+
+.verify-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.verify-person .avatar {
+    width: 42px;
+    height: 42px;
+}
+
+.verify-person strong {
+    display: block;
+    font-size: 12px;
+}
+
+.verify-person small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.badge-pending {
+    background: #fff7e8;
+    color: #a66d00;
+    padding: 5px 8px;
+    border-radius: 50px;
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* =========================================================
+   PAYMENT / ESCROW
+   ========================================================= */
+
+.escrow-box {
+    background: linear-gradient(135deg, #102a43, #174563);
+    color: white;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.escrow-box h3 {
+    margin-bottom: 5px;
+}
+
+.escrow-status {
+    color: #b9c9d6;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.money-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    font-size: 12px;
+}
+
+.money-row:last-child {
+    border: none;
+}
+
+.money-row.total {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--lime);
+    padding-top: 15px;
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #102a43;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 5000;
+    transform: translateY(120px);
+    opacity: 0;
+    transition: .3s;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    background: #0c2235;
+    color: white;
+    padding: 55px 7% 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 40px;
+}
+
+.footer-brand p {
+    color: #9db0be;
+    font-size: 12px;
+    max-width: 300px;
+    margin-top: 13px;
+}
+
+.footer-col h4 {
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.footer-col a {
+    display: block;
+    color: #9db0be;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.footer-col a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 20px;
+    color: #7e95a5;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width: 1050px) {
+    .account-grid,
+    .nurse-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 800px) {
+    .nav-links,
+    .nav-actions {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .nurse-main {
+        width: 85%;
+    }
+
+    .map-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .beep-box {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-body {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .dash-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 560px) {
+    .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .account-grid,
+    .nurse-grid,
+    .steps,
+    .account-select-grid,
+    .form-grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .market-toolbar {
+        flex-direction: column;
+    }
+
+    .available-card {
+        left: -5px;
+        width: 195px;
+    }
+
+    .earn-card {
+        right: -5px;
+    }
+
+    .dash-main {
+        padding: 18px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     MAIN WEBSITE
+     ========================================================= -->
+
+<div id="mainApp">
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <a href="#" class="brand">
+        <div class="logo"></div>
+        <span>HelpNurse</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#nurses">Find a Nurse</a>
+        <a href="#beep">Beep</a>
+        <a href="#about">About</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openLogin()">Log in</button>
+        <button class="btn btn-primary" onclick="openAccountModal()">Get started</button>
+    </div>
+
+    <div class="mobile-menu" onclick="openAccountModal()">☰</div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-copy">
+
+        <div class="pill">
+            <span class="pulse"></span>
+            VERIFIED NURSES • AVAILABLE NOW
+        </div>
+
+        <h1>
+            Nursing care,<br>
+            <span>when you need it.</span>
+        </h1>
+
+        <p>
+            HelpNurse connects hospitals, healthcare professionals,
+            homes and schools with verified nurses who are ready to
+            respond to care needs near them.
+        </p>
+
+        <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openAccountModal()">
+                Find a Nurse →
+            </button>
+
+            <button class="btn btn-outline" onclick="openNurseSignup()">
+                Join as a Nurse
+            </button>
+        </div>
+
+        <div class="hero-note">
+            ✓ Verified professionals &nbsp; • &nbsp;
+            ✓ Flexible care &nbsp; • &nbsp;
+            ✓ Secure payments
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="nurse-main">
+            <!-- African/Nigerian healthcare image -->
+            <img
+                src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85"
+                alt="Nurse providing professional healthcare"
+            >
+        </div>
+
+        <div class="floating-card available-card">
+
+            <div style="font-size:10px;color:#6b7c93;margin-bottom:9px;font-weight:700;">
+                NURSE NEARBY
+            </div>
+
+            <div class="mini-profile">
+                <img
+                    class="avatar"
+                    src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=150&q=80"
+                    alt="Nurse"
+                >
+
+                <div>
+                    <strong>Amaka Okafor</strong>
+                    <small>
+                        <span class="online-dot"></span>
+                        Available now
+                    </small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="floating-card earn-card">
+            <div style="font-size:10px;color:#6b7c93;font-weight:700;">
+                NURSE EARNINGS
+            </div>
+
+            <div class="amount">₦15,000</div>
+
+            <div style="font-size:10px;color:#6b7c93;">
+                After 25% platform commission
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TRUST -->
+<div class="trust">
+    <div class="trust-item"><span>✓</span> Verified nurses</div>
+    <div class="trust-item"><span>⌖</span> Nearby availability</div>
+    <div class="trust-item"><span>⚡</span> Rapid response</div>
+    <div class="trust-item"><span>🔒</span> Secure transactions</div>
+</div>
+
+
+<!-- ACCOUNT TYPES -->
+<section class="section" id="accounts">
+
+    <div class="section-heading">
+        <div class="eyebrow">Choose your account</div>
+        <h2>HelpNurse works for everyone.</h2>
+        <p>
+            Select the account that best describes how you want to use
+            the HelpNurse platform.
+        </p>
+    </div>
+
+    <div class="account-grid">
+
+        <div class="account-card" onclick="selectAccount('nurse')">
+            <div class="account-icon">👩🏿‍⚕️</div>
+            <h3>Nurse</h3>
+            <p>
+                Create your professional profile, receive Beeps,
+                accept shifts and manage your earnings.
+            </p>
+            <div class="account-arrow">→</div>
+        </div>
+
+        <div class="account-card" onclick="selectAccount('hospital')">
+            <div class="account-icon">🏥</div>
+            <h3>Hospital / Clinic</h3>
+            <p>
+                Find verified nurses for scheduled shifts,
+                urgent cover and additional staffing.
+            </p>
+            <div class="account-arrow">→</div>
+        </div>
+
+        <div class="account-card" onclick="selectAccount('doctor')">
+            <div class="account-icon">👨🏿‍⚕️</div>
+            <h3>Doctor / Professional</h3>
+            <p>
+                Request nursing support for patients,
+                procedures, facilities or professional needs.
+            </p>
+            <div class="account-arrow">→</div>
+        </div>
+
+        <div class="account-card" onclick="selectAccount('individual')">
+            <div class="account-icon">🏠</div>
+            <h3>Home / School / Individual</h3>
+            <p>
+                Request qualified nursing assistance for
+                home care, schools and personal needs.
+            </p>
+            <div class="account-arrow">→</div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how">
+
+    <div class="section-heading">
+        <div class="eyebrow">Simple by design</div>
+        <h2>From need to nurse in minutes.</h2>
+        <p>
+            HelpNurse turns an urgent staffing or care need into
+            a simple digital request.
+        </p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3>Create a request</h3>
+            <p>
+                Tell us what kind of nursing support you need,
+                where and when you need it.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3>Send a Beep</h3>
+            <p>
+                Available verified nurses nearby receive the
+                request in real time.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3>Nurse accepts</h3>
+            <p>
+                A suitable nurse accepts the assignment before
+                the response countdown expires.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">04</div>
+            <h3>Care delivered</h3>
+            <p>
+                Payment is secured and released after the
+                assignment is completed.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- NURSE MARKETPLACE -->
+<section class="section" id="nurses">
+
+    <div class="section-heading">
+        <div class="eyebrow">Available professionals</div>
+        <h2>Find a verified nurse near you.</h2>
+        <p>
+            Browse available professionals or send a Beep and
+            let nearby nurses respond.
+        </p>
+    </div>
+
+    <div class="marketplace">
+
+        <div class="market-toolbar">
+            <input
+                id="nurseSearch"
+                class="search-box"
+                type="text"
+                placeholder="Search by name, specialty or location..."
+                onkeyup="filterNurses()"
+            >
+
+            <select class="search-box" style="flex:0 0 160px;" onchange="filterNurses()">
+                <option value="">All specialties</option>
+                <option>General Nursing</option>
+                <option>Midwifery</option>
+                <option>Home Care</option>
+                <option>Paediatrics</option>
+                <option>Emergency Care</option>
+            </select>
+        </div>
+
+
+        <div class="nurse-grid" id="nurseGrid">
+
+            <!-- NURSE 1 -->
+            <div class="nurse-card" data-search="amaka okafor general nursing lagos">
+                <div class="nurse-photo">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80"
+                        alt="Nigerian nurse"
+                    >
+
+                    <div class="available-label">● AVAILABLE</div>
+                    <div class="verified">✓ VERIFIED</div>
+                </div>
+
+                <div class="nurse-info">
+                    <h3>Amaka Okafor</h3>
+                    <div class="nurse-role">Registered Nurse</div>
+
+                    <div class="nurse-meta">
+                        <span>Lagos</span>
+                        <span class="rating">★ 4.9</span>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="requestNurse('Amaka Okafor')">
+                        Request Nurse
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- NURSE 2 -->
+            <div class="nurse-card" data-search="chinedu obi general nursing abuja">
+                <div class="nurse-photo">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80"
+                        alt="African healthcare professional"
+                    >
+
+                    <div class="available-label">● AVAILABLE</div>
+                    <div class="verified">✓ VERIFIED</div>
+                </div>
+
+                <div class="nurse-info">
+                    <h3>Chinedu Obi</h3>
+                    <div class="nurse-role">Registered Nurse</div>
+
+                    <div class="nurse-meta">
+                        <span>Abuja</span>
+                        <span class="rating">★ 4.8</span>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="requestNurse('Chinedu Obi')">
+                        Request Nurse
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- NURSE 3 -->
+            <div class="nurse-card" data-search="fatima abdullahi midwifery kano">
+                <div class="nurse-photo">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=600&q=80"
+                        alt="African nurse"
+                    >
+
+                    <div class="available-label">● AVAILABLE</div>
+                    <div class="verified">✓ VERIFIED</div>
+                </div>
+
+                <div class="nurse-info">
+                    <h3>Fatima Abdullahi</h3>
+                    <div class="nurse-role">Nurse / Midwife</div>
+
+                    <div class="nurse-meta">
+                        <span>Kano</span>
+                        <span class="rating">★ 4.9</span>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="requestNurse('Fatima Abdullahi')">
+                        Request Nurse
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- NURSE 4 -->
+            <div class="nurse-card" data-search="daniel iorlamen emergency care makurdi">
+                <div class="nurse-photo">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80"
+                        alt="African healthcare professional"
+                    >
+
+                    <div class="available-label">● AVAILABLE</div>
+                    <div class="verified">✓ VERIFIED</div>
+                </div>
+
+                <div class="nurse-info">
+                    <h3>Daniel Iorlamen</h3>
+                    <div class="nurse-role">Emergency Nurse</div>
+
+                    <div class="nurse-meta">
+                        <span>Makurdi</span>
+                        <span class="rating">★ 4.8</span>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="requestNurse('Daniel Iorlamen')">
+                        Request Nurse
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- MAP -->
+<section class="section" id="map-section">
+
+    <div class="section-heading">
+        <div class="eyebrow">Nearby availability</div>
+        <h2>See nurses around you.</h2>
+        <p>
+            The live platform will use location services to identify
+            nurses who are closest and available.
+        </p>
+    </div>
+
+    <div class="map-wrap">
+
+        <div class="map">
+
+            <div class="map-title">
+                📍 Nearby HelpNurse professionals
+            </div>
+
+            <div class="map-pin pin-1"><span>+</span></div>
+            <div class="map-pin pin-2"><span>+</span></div>
+            <div class="map-pin pin-3"><span>+</span></div>
+            <div class="map-pin pin-4"><span>+</span></div>
+            <div class="map-pin pin-5"><span>+</span></div>
+
+        </div>
+
+        <div class="map-side">
+
+            <h3>Available nearby</h3>
+            <p>Sample live availability</p>
+
+            <div class="nearby">
+                <img class="avatar"
+                     src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=150&q=80"
+                     alt="">
+                <div class="nearby-info">
+                    <strong>Amaka Okafor</strong>
+                    <small>Registered Nurse</small>
+                </div>
+                <span class="distance">1.2 km</span>
+            </div>
+
+            <div class="nearby">
+                <img class="avatar"
+                     src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=150&q=80"
+                     alt="">
+                <div class="nearby-info">
+                    <strong>Chinedu Obi</strong>
+                    <small>Registered Nurse</small>
+                </div>
+                <span class="distance">2.4 km</span>
+            </div>
+
+            <div class="nearby">
+                <img class="avatar"
+                     src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=150&q=80"
+                     alt="">
+                <div class="nearby-info">
+                    <strong>Fatima Abdullahi</strong>
+                    <small>Nurse / Midwife</small>
+                </div>
+                <span class="distance">3.1 km</span>
+            </div>
+
+            <button
+                class="btn btn-primary"
+                style="width:100%;margin-top:18px;"
+                onclick="sendBeep()">
+                ⚡ Send a Beep
+            </button>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- BEEP -->
+<section class="section beep-section" id="beep">
+
+    <div class="beep-box">
+
+        <div>
+            <div class="eyebrow" style="color:var(--green);font-weight:900;">
+                RAPID RESPONSE
+            </div>
+
+            <h2>When you need a nurse now, send a Beep.</h2>
+
+            <p>
+                Instead of waiting for a phone call to be answered or
+                a notice to be seen, HelpNurse can alert qualified,
+                available nurses within the required area.
+            </p>
+
+            <button
+                class="btn btn-primary"
+                style="margin-top:22px;"
+                onclick="sendBeep()">
+                ⚡ Create Emergency Beep
+            </button>
+        </div>
+
+        <div class="beep-demo">
+
+            <div class="beep-circle">⚡</div>
+
+            <strong>HELP NEEDED</strong>
+
+            <p style="color:white;font-size:12px;margin:7px 0;">
+                Nurse required nearby
+            </p>
+
+            <small>
+                Nurses receive the request
+                and compete to accept it.
+            </small>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+    <div class="section-heading">
+        <div class="eyebrow">About HelpNurse</div>
+        <h2>Technology connecting care with opportunity.</h2>
+        <p>
+            HelpNurse creates a digital bridge between people and
+            organisations that need nursing support and qualified
+            nurses who are ready to work.
+        </p>
+    </div>
+
+    <div style="
+        max-width:900px;
+        margin:auto;
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:15px;
+    ">
+
+        <div class="panel" style="margin:0;text-align:center;">
+            <div style="font-size:28px;margin-bottom:10px;">🛡️</div>
+            <h3>Verified</h3>
+            <p style="font-size:12px;color:var(--muted);margin-top:7px;">
+                Professional credentials can be reviewed before
+                a nurse becomes eligible for assignments.
+            </p>
+        </div>
+
+        <div class="panel" style="margin:0;text-align:center;">
+            <div style="font-size:28px;margin-bottom:10px;">⚡</div>
+            <h3>Responsive</h3>
+            <p style="font-size:12px;color:var(--muted);margin-top:7px;">
+                The platform is designed around real-time
+                availability and rapid response.
+            </p>
+        </div>
+
+        <div class="panel" style="margin:0;text-align:center;">
+            <div style="font-size:28px;margin-bottom:10px;">💼</div>
+            <h3>Opportunity</h3>
+            <p style="font-size:12px;color:var(--muted);margin-top:7px;">
+                Nurses can discover flexible professional
+                opportunities beyond a single workplace.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+
+            <a href="#" class="brand" style="color:white;">
+                <div class="logo"></div>
+                <span>HelpNurse</span>
+            </a>
+
+            <p>
+                Connecting verified nursing professionals with
+                people and organisations that need care.
+            </p>
+
+        </div>
+
+        <div class="footer-col">
+            <h4>Platform</h4>
+            <a href="#nurses">Find a Nurse</a>
+            <a href="#beep">Send a Beep</a>
+            <a href="#" onclick="openNurseSignup()">Join as Nurse</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Accounts</h4>
+            <a href="#" onclick="selectAccount('hospital')">Hospitals</a>
+            <a href="#" onclick="selectAccount('doctor')">Doctors</a>
+            <a href="#" onclick="selectAccount('individual')">Home & School</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="mailto:care_helpnurse@proton.me">
+                care_helpnurse@proton.me
+            </a>
+            <a href="#about">About HelpNurse</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 HelpNurse Care Services. All rights reserved.</span>
+        <span>Built for accessible, responsive nursing care.</span>
+    </div>
+
+</footer>
+
+</div>
+<!-- END MAIN APP -->
+
+
+<!-- =========================================================
+     ACCOUNT MODAL
+     ========================================================= -->
+
+<div class="modal" id="accountModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('accountModal')">×</button>
+
+        <h2>Choose your account type</h2>
+
+        <p class="modal-subtitle">
+            Select the account you want to create.
+        </p>
+
+        <div class="account-select-grid">
+
+            <div class="account-option" onclick="startAccount('nurse')">
+                <div class="account-option-icon">👩🏿‍⚕️</div>
+                <div>
+                    <strong>Nurse</strong>
+                    <small>Find jobs and manage nursing assignments.</small>
+                </div>
+            </div>
+
+            <div class="account-option" onclick="startAccount('hospital')">
+                <div class="account-option-icon">🏥</div>
+                <div>
+                    <strong>Hospital / Clinic</strong>
+                    <small>Find nurses and cover staffing gaps.</small>
+                </div>
+            </div>
+
+            <div class="account-option" onclick="startAccount('doctor')">
+                <div class="account-option-icon">👨🏿‍⚕️</div>
+                <div>
+                    <strong>Doctor / Professional</strong>
+                    <small>Request professional nursing support.</small>
+                </div>
+            </div>
+
+            <div class="account-option" onclick="startAccount('individual')">
+                <div class="account-option-icon">🏠</div>
+                <div>
+                    <strong>Home / School / Individual</strong>
+                    <small>Request nursing care where you need it.</small>
+                </div>
+            </div>
+
+            <div class="account-option" onclick="openAdminLogin()">
+                <div class="account-option-icon">🔐</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Secure platform administration.</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =========================================================
+     LOGIN MODAL
+     ========================================================= -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-content" style="max-width:450px;">
+
+        <button class="close" onclick="closeModal('loginModal')">×</button>
+
+        <h2>Welcome back</h2>
+
+        <p class="modal-subtitle">
+            Sign in to your HelpNurse account.
+        </p>
+
+        <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••">
+        </div>
+
+        <button
+            class="btn btn-primary"
+            style="width:100%;margin-top:8px;"
+            onclick="loginDemo()">
+            Log in
+        </button>
+
+        <div style="text-align:center;margin-top:15px;">
+            <button
+                style="border:none;background:none;color:var(--green);font-size:11px;font-weight:700;"
+                onclick="openAdminLogin()">
+                Administrator login
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =========================================================
+     NURSE REGISTRATION
+     ========================================================= -->
+
+<div class="modal" id="nurseModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('nurseModal')">×</button>
+
+        <h2>Join HelpNurse as a Nurse</h2>
+
+        <p class="modal-subtitle">
+            Create your professional profile. Verification is required
+            before you can accept assignments.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>First name</label>
+                <input id="nurseFirst" placeholder="First name">
+            </div>
+
+            <div class="form-group">
+                <label>Last name</label>
+                <input id="nurseLast" placeholder="Last name">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="nurse@example.com">
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input placeholder="+234">
+            </div>
+
+            <div class="form-group">
+                <label>Professional category</label>
+                <select>
+                    <option>Registered Nurse</option>
+                    <option>Nurse / Midwife</option>
+                    <option>Paediatric Nurse</option>
+                    <option>Emergency Nurse</option>
+                    <option>Community Health Nurse</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <select>
+                    <option>Lagos</option>
+                    <option>Abuja FCT</option>
+                    <option>Edo</option>
+                    <option>Rivers</option>
+                    <option>Kano</option>
+                    <option>Kaduna</option>
+                    <option>Benue</option>
+                    <option>Enugu</option>
+                    <option>Oyo</option>
+                    <option>Cross River</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label>Professional registration number</label>
+                <input placeholder="Nursing and Midwifery Council registration number">
+            </div>
+
+            <div class="form-group full">
+                <label>Areas of competence</label>
+                <textarea rows="3" placeholder="e.g. General nursing, home care, wound care, maternal care..."></textarea>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button class="btn btn-outline" onclick="closeModal('nurseModal')">
+                Cancel
+            </button>
+
+            <button class="btn btn-primary" onclick="submitNurseApplication()">
+                Submit for Verification
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =========================================================
+     REQUEST NURSE MODAL
+     ========================================================= -->
+
+<div class="modal" id="requestModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal('requestModal')">×</button>
+
+        <h2 id="requestTitle">Request a Nurse</h2>
+
+        <p class="modal-subtitle">
+            Describe the assignment and send it to available nurses.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Care type</label>
+
+                <select id="careType">
+                    <option>General Nursing</option>
+                    <option>Home Care</option>
+                    <option>Emergency Care</option>
+                    <option>Maternal Care</option>
+                    <option>Paediatric Care</option>
+                    <option>BP / Vital Signs Check</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Urgency</label>
+
+                <select>
+                    <option>Immediate</option>
+                    <option>Today</option>
+                    <option>Scheduled</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label>Location</label>
+                <input placeholder="Enter hospital, home, school or location">
+            </div>
+
+            <div class="form-group">
+                <label>Start time</label>
+                <input type="datetime-local">
+            </div>
+
+            <div class="form-group">
+                <label>Duration</label>
+
+                <select id="duration">
+                    <option value="10000">4 hours — ₦10,000</option>
+                    <option value="15000">6 hours — ₦15,000</option>
+                    <option value="20000">8 hours — ₦20,000</option>
+                    <option value="30000">12 hours — ₦30,000</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label>Additional information</label>
+
+                <textarea
+                    rows="4"
+                    placeholder="Briefly describe the care required...">
+                </textarea>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button class="btn btn-outline" onclick="closeModal('requestModal')">
+                Cancel
+            </button>
+
+            <button class="btn btn-primary" onclick="createEscrow()">
+                Continue to Secure Payment
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- =========================================================
+     ESCROW MODAL
+     ========================================================= -->
+
+<div class="modal" id="escrowModal">
+
+    <div class="modal-content" style="max-width:520px;">
+
+        <button class="close" onclick="closeModal('escrowModal')">×</button>
+
+        <h2>Secure your assignment</h2>
+
+        <p class="modal-subtitle">
+            Payment is scheduled into HelpNurse escrow before
+            the assignment begins.
+        </p>
+
+        <div class="escrow-box">
+
+            <h3>HelpNurse Escrow</h3>
+
+            <div class="escrow-status">
+                🔒 Funds remain secured until the assignment is completed.
+            </div>
+
+            <div class="money-row">
+                <span>Assignment</span>
+                <strong id="escrowGross">₦20,000</strong>
+            </div>
+
+            <div class="money-row">
+                <span>HelpNurse commission (25%)</span>
+                <strong id="escrowCommission">₦5,000</strong>
+            </div>
+
+            <div class="money-row">
+                <span>Nurse payout (75%)</span>
+                <strong id="escrowNurse">₦15,000</strong>
+            </div>
+
+            <div class="money-row total">
+                <span>Total secured</span>
+                <strong id="escrowTotal">₦20,000</strong>
+            </div>
+
+        </div>
+
+        <button
+            class="btn btn-primary"
+            style="width:100%;margin-top:18px;"
+            onclick="fundEscrow()">
+            🔒 Schedule Payment to Escrow
+        </button>
+
+    </div>
+</div>
+
+
+<!-- =========================================================
+     ADMIN LOGIN
+     ========================================================= -->
+
+<div class="modal" id="adminLoginModal">
+
+    <div class="modal-content" style="max-width:430px;">
+
+        <button class="close" onclick="closeModal('adminLoginModal')">
+            ×
+        </button>
+
+        <h2>Administrator Login</h2>
+
+        <p class="modal-subtitle">
+            Restricted HelpNurse administration portal.
+        </p>
+
+        <div class="form-group">
+            <label>Administrator email</label>
+            <input id="adminEmail" type="email" value="admin@helpnurse.local">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input id="adminPassword" type="password" value="admin123">
+        </div>
+
+        <button
+            class="btn btn-dark"
+            style="width:100%;"
+            onclick="openAdminDashboard()">
+            Secure Login
+        </button>
+
+        <p style="font-size:9px;color:var(--muted);margin-top:12px;text-align:center;">
+            Demo credentials are for this prototype only.
+            Never use hard-coded credentials in production.
+        </p>
+
+    </div>
+</div>
+
+
+<!-- =========================================================
+     ADMIN DASHBOARD
+     ========================================================= -->
+
+<div class="dashboard" id="adminDashboard">
+
+    <div class="dash-top">
+
+        <a href="#" class="brand">
+            <div class="logo"></div>
+            <span>HelpNurse</span>
+        </a>
+
+        <div style="display:flex;align-items:center;gap:12px;">
+            <span style="
+                font-size:11px;
+                color:var(--muted);
+                font-weight:700;">
+                ADMINISTRATOR
+            </span>
+
+            <button
+                class="btn btn-outline"
+                style="padding:8px 12px;font-size:10px;"
+                onclick="closeDashboard()">
+                Exit
+            </button>
+        </div>
+
+    </div>
+
+
+    <div class="dash-body">
+
+        <aside class="sidebar">
+
+            <div class="side-logo">
+                HelpNurse Admin
+            </div>
+
+            <div class="side-link active">
+                ▦ Dashboard
+            </div>
+
+            <div class="side-link">
+                👩🏿‍⚕️ Nurse Verification
+            </div>
+
+            <div class="side-link">
+                🏥 Organisations
+            </div>
+
+            <div class="side-link">
+                ⚡ Active Beeps
+            </div>
+
+            <div class="side-link">
+                💳 Transactions
+            </div>
+
+            <div class="side-link">
+                📊 Reports
+            </div>
+
+            <div class="side-link">
+                ⚙ Settings
+            </div>
+
+        </aside>
+
+
+        <main class="dash-main">
+
+            <div class="dash-title">
+                <div>
+                    <h1>Platform Overview</h1>
+                    <p>HelpNurse operations dashboard</p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="showToast('New Beep monitoring activated')">
+                    ⚡ Monitor Beeps
+                </button>
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-label">VERIFIED NURSES</div>
+                    <div class="stat-value">284</div>
+                    <div class="stat-change">↑ 12% this month</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">ACTIVE REQUESTS</div>
+                    <div class="stat-value">17</div>
+                    <div class="stat-change">8 requiring urgent response</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">ESCROW VALUE</div>
+                    <div class="stat-value">₦1.84m</div>
+                    <div class="stat-change">Currently secured</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-label">PLATFORM COMMISSION</div>
+                    <div class="stat-value">₦460k</div>
+                    <div class="stat-change">25% gross commission</div>
+                </div>
+
+            </div>
+
+
+            <div class="dash-grid">
+
+                <div>
+
+                    <!-- ACTIVE BEEPS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <h3>Active Beeps</h3>
+                            <span>LIVE</span>
+                        </div>
+
+                        <div class="job">
+
+                            <div class="job-left">
+                                <div class="job-icon">⚡</div>
+
+                                <div>
+                                    <strong>Emergency nursing cover</strong>
+                                    <small>
+                                        Lagos • 2.1 km radius • 7 min remaining
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="job-pay">
+                                <strong>₦20,000</strong>
+                                <small>8 hours</small>
+                                <button
+                                    class="btn btn-primary accept-btn"
+                                    onclick="showToast('Beeps are being broadcast to nearby verified nurses')">
+                                    Broadcast
+                                </button>
+                            </div>
+
+                        </div>
+
+
+                        <div class="job">
+
+                            <div class="job-left">
+                                <div class="job-icon">🏠</div>
+
+                                <div>
+                                    <strong>Home nursing support</strong>
+                                    <small>
+                                        Abuja • 4.4 km radius • 18 min remaining
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="job-pay">
+                                <strong>₦15,000</strong>
+                                <small>6 hours</small>
+                                <button
+                                    class="btn btn-primary accept-btn"
+                                    onclick="showToast('Beeps are being broadcast to nearby verified nurses')">
+                                    Broadcast
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRANSACTIONS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <h3>Recent Transactions</h3>
+                            <span>VIEW ALL</span>
+                        </div>
+
+                        <div class="job">
+                            <div class="job-left">
+                                <div class="job-icon">₦</div>
+                                <div>
+                                    <strong>HN-240824-001</strong>
+                                    <small>Amaka Okafor • Completed</small>
+                                </div>
+                            </div>
+
+                            <div class="job-pay">
+                                <strong>₦20,000</strong>
+                                <small>Commission ₦5,000</small>
+                            </div>
+                        </div>
+
+
+                        <div class="job">
+                            <div class="job-left">
+                                <div class="job-icon">₦</div>
+                                <div>
+                                    <strong>HN-240824-002</strong>
+                                    <small>Chinedu Obi • In escrow</small>
+                                </div>
+                            </div>
+
+                            <div class="job-pay">
+                                <strong>₦15,000</strong>
+                                <small>Commission ₦3,750</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+
+                <div>
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <h3>Verification Queue</h3>
+                            <span>6 PENDING</span>
+                        </div>
+
+                        <div class="verification-row">
+
+                            <div class="verify-person">
+                                <img
+                                    class="avatar"
+                                    src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=150&q=80"
+                                    alt="">
+                                <div>
+                                    <strong>Aisha Bello</strong>
+                                    <small>RN • Abuja</small>
+                                </div>
+                            </div>
+
+                            <span class="badge-pending">PENDING</span>
+
+                            <button
+                                class="btn btn-primary"
+                                style="padding:7px;font-size:9px;"
+                                onclick="verifyNurse(this)">
+                                Review
+                            </button>
+
+                        </div>
+
+
+                        <div class="verification-row">
+
+                            <div class="verify-person">
+                                <img
+                                    class="avatar"
+                                    src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=150&q=80"
+                                    alt="">
+                                <div>
+                                    <strong>Emeka Nwosu</strong>
+                                    <small>RN • Enugu</small>
+                                </div>
+                            </div>
+
+                            <span class="badge-pending">PENDING</span>
+
+                            <button
+                                class="btn btn-primary"
+                                style="padding:7px;font-size:9px;"
+                                onclick="verifyNurse(this)">
+                                Review
+                            </button>
+
+                        </div>
+
+
+                        <div class="verification-row">
+
+                            <div class="verify-person">
+                                <img
+                                    class="avatar"
+                                    src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=150&q=80"
+                                    alt="">
+                                <div>
+                                    <strong>Grace Ibe</strong>
+                                    <small>RM • Rivers</small>
+                                </div>
+                            </div>
+
+                            <span class="badge-pending">PENDING</span>
+
+                            <button
+                                class="btn btn-primary"
+                                style="padding:7px;font-size:9px;"
+                                onclick="verifyNurse(this)">
+                                Review
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ESCROW -->
+
+                    <div class="escrow-box">
+
+                        <h3>Escrow Monitor</h3>
+
+                        <div class="escrow-status">
+                            Current funds held for active assignments.
+                        </div>
+
+                        <div class="money-row">
+                            <span>Gross assignments</span>
+                            <strong>₦1,840,000</strong>
+                        </div>
+
+                        <div class="money-row">
+                            <span>Nurse share</span>
+                            <strong>₦1,380,000</strong>
+                        </div>
+
+                        <div class="money-row">
+                            <span>HelpNurse 25%</span>
+                            <strong>₦460,000</strong>
+                        </div>
+
+                        <div class="money-row total">
+                            <span>Total secured</span>
+                            <strong>₦1,840,000</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+
+<script>
+
+/* =========================================================
+   GENERAL UTILITIES
+   ========================================================= */
+
+function openModal(id) {
+    document.getElementById(id).classList.add("active");
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("active");
+}
+
+function showToast(message) {
+
+    let toast = document.getElementById("toast");
+
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "toast";
+        toast.className = "toast";
+        document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(function() {
+        toast.classList.remove("show");
+    }, 3500);
+}
+
+
+/* =========================================================
+   ACCOUNT SELECTION
+   ========================================================= */
+
+function openAccountModal() {
+    openModal("accountModal");
+}
+
+function selectAccount(type) {
+
+    openAccountModal();
+
+    setTimeout(function() {
+
+        if (type === "nurse") {
+            openNurseSignup();
+        } else {
+            showToast(
+                type.charAt(0).toUpperCase() +
+                type.slice(1) +
+                " account selected"
+            );
+        }
+
+    }, 250);
+
+}
+
+function startAccount(type) {
+
+    closeModal("accountModal");
+
+    if (type === "nurse") {
+        openNurseSignup();
+        return;
+    }
+
+    showToast(
+        "Creating your " +
+        type +
+        " account..."
+    );
+
+    setTimeout(function() {
+        openRequestModal();
+    }, 700);
+}
+
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+function openLogin() {
+    openModal("loginModal");
+}
+
+function loginDemo() {
+
+    closeModal("loginModal");
+
+    showToast("Login successful — opening your dashboard.");
+
+    setTimeout(function() {
+        showToast("Dashboard demo ready.");
+    }, 1000);
+}
+
+
+/* =========================================================
+   NURSE SIGNUP
+   ========================================================= */
+
+function openNurseSignup() {
+    closeModal("accountModal");
+    openModal("nurseModal");
+}
+
+function submitNurseApplication() {
+
+    const first =
+        document.getElementById("nurseFirst").value.trim();
+
+    const last =
+        document.getElementById("nurseLast").value.trim();
+
+    if (!first || !last) {
+        showToast("Please enter your name.");
+        return;
+    }
+
+    closeModal("nurseModal");
+
+    showToast(
+        "Application submitted. Your profile has entered the verification queue."
+    );
+}
+
+
+/* =========================================================
+   REQUEST NURSE
+   ========================================================= */
+
+function openRequestModal() {
+    openModal("requestModal");
+}
+
+function requestNurse(name) {
+
+    document.getElementById("requestTitle").textContent =
+        "Request " + name;
+
+    openRequestModal();
+}
+
+
+/* =========================================================
+   ESCROW CALCULATOR
+   ========================================================= */
+
+function createEscrow() {
+
+    const duration =
+        parseInt(document.getElementById("duration").value);
+
+    const commission =
+        duration * 0.25;
+
+    const nurseAmount =
+        duration * 0.75;
+
+    document.getElementById("escrowGross").textContent =
+        naira(duration);
+
+    document.getElementById("escrowCommission").textContent =
+        naira(commission);
+
+    document.getElementById("escrowNurse").textContent =
+        naira(nurseAmount);
+
+    document.getElementById("escrowTotal").textContent =
+        naira(duration);
+
+    closeModal("requestModal");
+
+    openModal("escrowModal");
+}
+
+
+function naira(amount) {
+
+    return "₦" +
+        Number(amount).toLocaleString("en-NG");
+}
+
+
+function fundEscrow() {
+
+    closeModal("escrowModal");
+
+    showToast(
+        "Payment scheduled successfully. Funds are now simulated as being held in HelpNurse escrow."
+    );
+
+    setTimeout(function() {
+
+        showToast(
+            "Beeps are being sent to available verified nurses nearby."
+        );
+
+    }, 2300);
+}
+
+
+/* =========================================================
+   BEEP
+   ========================================================= */
+
+function sendBeep() {
+
+    openRequestModal();
+
+    setTimeout(function() {
+
+        document.getElementById("careType").value =
+            "Emergency Care";
+
+        showToast(
+            "Emergency Beep prepared. Complete the request to broadcast it."
+        );
+
+    }, 300);
+
+}
+
+
+/* =========================================================
+   SEARCH / FILTER NURSES
+   ========================================================= */
+
+function filterNurses() {
+
+    const search =
+        document.getElementById("nurseSearch")
+        .value
+        .toLowerCase();
+
+    const cards =
+        document.querySelectorAll(".nurse-card");
+
+    cards.forEach(function(card) {
+
+        const text =
+            card.dataset.search.toLowerCase();
+
+        if (text.includes(search)) {
+            card.style.display = "";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+}
+
+
+/* =========================================================
+   ADMIN LOGIN
+   ========================================================= */
+
+function openAdminLogin() {
+
+    closeModal("accountModal");
+    closeModal("loginModal");
+
+    openModal("adminLoginModal");
+}
+
+
+function openAdminDashboard() {
+
+    const email =
+        document.getElementById("adminEmail").value;
+
+    const password =
+        document.getElementById("adminPassword").value;
+
+    if (!email || !password) {
+        showToast("Enter administrator credentials.");
+        return;
+    }
+
+    closeModal("adminLoginModal");
+
+    document.getElementById("mainApp").style.display =
+        "none";
+
+    document.getElementById("adminDashboard")
+        .classList.add("active");
+
+    window.scrollTo(0,0);
+
+}
+
+
+/* =========================================================
+   ADMIN EXIT
+   ========================================================= */
+
+function closeDashboard() {
+
+    document.getElementById("adminDashboard")
+        .classList.remove("active");
+
+    document.getElementById("mainApp")
+        .style.display = "block";
+
+    window.scrollTo(0,0);
+
+}
+
+
+/* =========================================================
+   NURSE VERIFICATION
+   ========================================================= */
+
+function verifyNurse(button) {
+
+    const row =
+        button.closest(".verification-row");
+
+    const badge =
+        row.querySelector(".badge-pending");
+
+    badge.textContent = "VERIFIED";
+    badge.style.background = "#e9f8f2";
+    badge.style.color = "#087f5b";
+
+    button.textContent = "Approved";
+    button.disabled = true;
+    button.style.opacity = ".6";
+
+    showToast(
+        "Nurse credentials approved. Verification badge activated."
+    );
+}
+
+
+/* =========================================================
+   CLOSE MODALS BY CLICKING OUTSIDE
+   ========================================================= */
+
+document.querySelectorAll(".modal").forEach(function(modal) {
+
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === modal) {
+            modal.classList.remove("active");
+        }
+
+    });
+
+});
+
+
+/* =========================================================
+   DEMO COUNTDOWN
+   ========================================================= */
+
+let countdownValue = 60;
+
+function startAcceptanceCountdown(element) {
+
+    countdownValue = 60;
+
+    const interval =
+        setInterval(function() {
+
+            countdownValue--;
+
+            if (element) {
+                element.textContent =
+                    countdownValue + "s";
+            }
+
+            if (countdownValue <= 0) {
+                clearInterval(interval);
+            }
+
+        }, 1000);
+}
+
+
+/* =========================================================
+   ESCROW DEMONSTRATION DATA
+   ========================================================= */
+
+const HelpNurseDemo = {
+
+    commissionRate: 0.25,
+
+    calculatePayment: function(amount) {
+
+        const commission =
+            amount * this.commissionRate;
+
+        const nursePayout =
+            amount - commission;
+
+        return {
+            gross: amount,
+            commission: commission,
+            nursePayout: nursePayout
+        };
+
+    }
+
+};
+
+
+/* =========================================================
+   SIMPLE LOCATION DEMONSTRATION
+   ========================================================= */
+
+function requestLocation() {
+
+    if (!navigator.geolocation) {
+
+        showToast(
+            "Location services are not available on this device."
+        );
+
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            showToast(
+                "Location detected. Nearby nurse matching can now begin."
+            );
+
+            console.log(
+                "Latitude:",
+                position.coords.latitude
+            );
+
+            console.log(
+                "Longitude:",
+                position.coords.longitude
+            );
+
+        },
+
+        function() {
+
+            showToast(
+                "Location permission was not granted."
+            );
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   PAGE READY
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    console.log(
+        "HelpNurse platform prototype initialized."
+    );
+
+});
+
+</script>
+
+</body>
+</html>
